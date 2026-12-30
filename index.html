@@ -219,7 +219,7 @@ if(step!==3||!primary)return;
 const nome=f.elements.nome.value.trim(),empresa=f.elements.empresa.value.trim(),whatsapp=f.elements.whatsapp.value.trim(),aceite=f.elements.aceite.checked;
 if(!nome||!empresa||!whatsapp||!aceite){status.textContent='Preencha os campos obrigatórios e marque a autorização.';return}
 const p=service(primary),others=(choice.secondary||[]).map(service).filter(Boolean);
-const payload={nome,empresa,whatsapp,email:null,area:areaOptions.find(x=>x.key===area)?.label||'Ainda não sei',desafio:choice.label,recomendacao:p.nome,recomendacao_slug:p.slug,complementares:others.slice(0,2).map(x=>x.nome),origem:'Diagnóstico guiado do site Contaí'};
+const payload={nome,empresa,whatsapp,email:null,aceite:true,area:areaOptions.find(x=>x.key===area)?.label||'Ainda não sei',desafio:choice.label,recomendacao:p.nome,recomendacao_slug:p.slug,complementares:others.slice(0,2).map(x=>x.nome),origem:'Diagnóstico guiado do site Contaí'};
 const message='Olá! Fiz o diagnóstico no site da Contaí.\n\nMeu nome: '+nome+'\nEmpresa: '+empresa+'\nMeu desafio: '+choice.label+'\nÁrea: '+payload.area+'\nIndicação: '+p.nome+'\n\nGostaria de conversar sobre essa recomendação.';
 send.disabled=true;status.textContent='Registrando seu diagnóstico...';
 try{
